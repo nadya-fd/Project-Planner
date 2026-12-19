@@ -73,6 +73,11 @@ button.alt {
   color: #ff0062;
 }
 
+#analytics {
+  display: block;
+  margin: 0 auto;
+}
+
 button:focus {
   outline: none;
 }

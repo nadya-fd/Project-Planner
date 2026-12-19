@@ -166,6 +166,16 @@ class App {
     projectActiveList.setSwitchListHandler(
       projectFinishedList.addProject.bind(projectFinishedList),
     );
+    document
+      .getElementById('analytics')
+      .addEventListener('click', this.startAnalytics);
+  }
+
+  static startAnalytics() {
+    const analScript = document.createElement('script');
+    analScript.src = './assets/scripts/analytics.js';
+    analScript.defer = true;
+    document.head.appendChild(analScript);
   }
 }
 
