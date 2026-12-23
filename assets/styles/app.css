@@ -38,6 +38,10 @@ ul {
   padding: 0;
 }
 
+.droppingZone {
+  background-color: antiquewhite;
+}
+
 li {
   margin: 1rem 0;
 }

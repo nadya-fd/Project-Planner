@@ -77,6 +77,7 @@ class ProjectItem {
     this.setSwitchBtnFunction(switchBtnFunctionHandler);
     this.connectSwitchButton();
     this.connectMoreInfoButton();
+    this.connectDraggingObj();
   }
 
   showMoreInfoHandler() {
@@ -96,6 +97,13 @@ class ProjectItem {
       moreInfoText,
     );
     tooltip.attach();
+  }
+
+  connectDraggingObj() {
+    document.getElementById(this.id).addEventListener('dragstart', (event) => {
+      event.dataTransfer.setData('text/plain', this.id);
+      event.dataTransfer.effectAllowed = 'move';
+    });
   }
 
   connectMoreInfoButton() {
@@ -136,6 +144,8 @@ class ProjectList {
         new ProjectItem(prjNode.id, this.switchList.bind(this), this.type),
       );
     }
+
+    this.setDraggingZone();
   }
 
   setSwitchListHandler(switchListFunction) {
@@ -153,6 +163,35 @@ class ProjectList {
       this.projects.find((item) => item.id === projectId),
     );
     this.projects = this.projects.filter((item) => item.id !== projectId);
+  }
+
+  setDraggingZone() {
+    const prjList = document.querySelector(`#${this.type}-projects ul`);
+    // console.log(prjList);
+
+    prjList.addEventListener('dragenter', (event) => {
+      event.target.closest('ul').parentElement.classList.add('droppingZone');
+    });
+
+    prjList.addEventListener('dragleave', (event) => {
+      if (!prjList.contains(event.relatedTarget)) {
+        prjList.parentElement.classList.remove('droppingZone');
+      }
+    });
+
+    prjList.addEventListener('dragover', (event) => {
+      event.preventDefault();
+    });
+
+    prjList.addEventListener('drop', (event) => {
+      event.preventDefault();
+      const dropElId = event.dataTransfer.getData('text/plain');
+      const button = document
+        .getElementById(dropElId)
+        .querySelector('button:last-of-type');
+      button.click();
+      prjList.parentElement.classList.remove('droppingZone');
+    });
   }
 }
 
